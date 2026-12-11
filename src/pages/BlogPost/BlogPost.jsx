@@ -289,7 +289,7 @@ export default function BlogPost() {
               <ol className="blogpost-toc-list" aria-labelledby="toc-heading">
                 {toc.map(h => (
                   <li key={h.id}>
-                    <a href={`#${h.id}`} className="blogpost-toc-link">
+                    <a href={window.location.pathname} className="blogpost-toc-link" onClick={(e) => { e.preventDefault(); const el = document.getElementById(h.id); if (el) { el.scrollIntoView({ behavior: "smooth" }); el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true }); } }}>
                       {h.text}
                     </a>
                   </li>

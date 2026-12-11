@@ -13,9 +13,9 @@ import { createCharge } from "./chargeFX";
 import { createInput } from "./input";
 import { createPointer } from "./pointer";
 import { createBoot } from "./boot";
-import { sceneFromHash } from "./constants";
+import { sceneFromLocation } from "./constants";
 
-export { SCENE_IDS, SCENE, sceneFromHash } from "./constants";
+export { SCENE_IDS, SCENE, sceneFromLocation } from "./constants";
 export { hasBooted } from "./boot";
 
 const FONT_WAIT_MS = 3500;     // never leave the visitor on the loader waiting for fonts
@@ -32,7 +32,7 @@ export function createDeck(root, host) {
   const pointer = createPointer(ctx, bridge);
   const boot = createBoot(ctx);
 
-  nav.showScene(Math.max(0, sceneFromHash(window.location.hash)));
+  nav.showScene(Math.max(0, sceneFromLocation(window.location)));
   root.classList.add("dk-nogl");                      // until the field is actually up
 
   function begin(createEngine) {

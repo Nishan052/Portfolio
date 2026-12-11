@@ -11,7 +11,7 @@ import { ThemeContext } from "../context/ThemeContext";
 import siteConfig from "../config/site";
 import experience from "../data/experience.json";
 import SiteBar from "../components/layout/SiteBar";
-import { createDeck, hasBooted, sceneFromHash } from "./controller";
+import { createDeck, hasBooted, sceneFromLocation } from "./controller";
 import useDeckMode from "./useDeckMode";
 import usePaletteActions from "./usePaletteActions";
 import Scenes from "./scenes";
@@ -34,7 +34,7 @@ function Deck({ simple, instant, toggleTheme }) {
   const rootRef = useRef(null);
   const deckRef = useRef(null);
   const carRef = useRef(null);
-  const [cur, setCur] = useState(() => Math.max(0, sceneFromHash(window.location.hash)));
+  const [cur, setCur] = useState(() => Math.max(0, sceneFromLocation(window.location)));
   const [role, setRole] = useState(0);          // newest role first
   const [booting, setBooting] = useState(() => !simple && !hasBooted());
   const [ixOpen, setIxOpen] = useState(false);
@@ -129,7 +129,7 @@ function Deck({ simple, instant, toggleTheme }) {
       {simple && <DeskNote t={t} />}
       <p className="dk-sr" aria-live="polite">{t("deck.nav.live", { name: scenes[cur] && scenes[cur].name, n: cur + 1 })}</p>
 
-      <SiteBar variant={simple ? "solid" : "floating"} isDark={isDark} toggleTheme={toggleTheme} brand={{ href: "#hero", "data-go": 0 }}>
+      <SiteBar variant={simple ? "solid" : "floating"} isDark={isDark} toggleTheme={toggleTheme} brand={{ href: "/hero", "data-go": 0 }}>
         <Link className="sb-pill sb-mono sb-call sb-narrow-hide" to="/blogs"><LuSparkles aria-hidden="true" size={13} /><span data-scramble>{t("deck.nav.blog")}</span></Link>
         <button className="sb-pill sb-mono" type="button" aria-haspopup="dialog" onClick={() => setIxOpen(true)}><span data-scramble>{t("deck.nav.index")}</span> <kbd>K</kbd></button>
       </SiteBar>

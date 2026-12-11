@@ -17,6 +17,7 @@
 import { embedText }        from './lib/embed.js';
 import { streamGroq, extractGroqContent, expandToSubQueries } from './lib/llm.js';
 import { queryPinecone }    from './lib/pinecone.js';
+import { classifyEvidence, evidenceNote, topScoreOf } from './lib/retrieval-guard.js';
 import { checkRateLimit, getExactCache, setExactCache, isCacheable } from './lib/cache.js';
 import { buildSystemPrompt, formatContext, PROMPT_VERSION } from './lib/system-prompt.js';
 import {
@@ -233,12 +234,17 @@ export async function onRequestPost({ request, env, waitUntil }) {
   // M3: Latency tracking for search
   const searchTimer = new Timer('search');
   let chunks = [];
+  let evidence = { zone: 'unknown', topScore: null };
   try {
-    const allResults = await Promise.all(
-      embeddings
-        .filter(Boolean)
-        .map(emb => queryPinecone(env, emb, VECTOR_SEARCH_TOP_K).catch(() => []))
+    // Index 0 is the visitor's own question. A null result means that query failed, which
+    // keeps the evidence guard off, unlike an empty result, which means nothing scored.
+    const raw = await Promise.all(
+      embeddings.map(emb => emb
+        ? queryPinecone(env, emb, VECTOR_SEARCH_TOP_K).catch(() => null)
+        : Promise.resolve(null))
     );
+    evidence = classifyEvidence(topScoreOf(raw[0]));
+    const allResults = raw.map(r => r || []);
 
     // Deduplicate chunks — keep highest score per unique text
     const seen = new Map();
@@ -256,11 +262,14 @@ export async function onRequestPost({ request, env, waitUntil }) {
     console.error('Pinecone multi-query failed:', err.message);
   }
   const searchMs = searchTimer.end().durationMs;
-  if (logger) logger.setRetrieval({ chunksRetrieved: chunks.length, vectorSearchDurationMs: searchMs });
+  if (logger) logger.setRetrieval({
+    chunksRetrieved: chunks.length, vectorSearchDurationMs: searchMs,
+    evidenceZone: evidence.zone, topScore: evidence.topScore,
+  });
 
   // 8. Build messages array
   const context   = formatContext(chunks);
-  const systemMsg = buildSystemPrompt(context, lang);
+  const systemMsg = buildSystemPrompt(context, lang, evidenceNote(evidence.zone));
   const messages  = [
     { role: 'system',    content: systemMsg },
     ...history,

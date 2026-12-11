@@ -72,7 +72,7 @@ export function formatBlogIndex(posts = BLOG_INDEX, limit = RECENT_POSTS) {
 ${lines.join('\n')}`;
 }
 
-export function buildSystemPrompt(retrievedContext, lang = 'en') {
+export function buildSystemPrompt(retrievedContext, lang = 'en', evidenceNote = '') {
   const langInstruction = lang === 'de'
     ? 'IMPORTANT: You must always respond in German (Deutsch), regardless of the language the user writes in. All your answers must be in German.'
     : 'Respond in English.';
@@ -108,7 +108,7 @@ Guidelines:
 9. Be professional but warm and approachable in tone
 10. Format answers in Markdown: **bold** for a post title or key term, and a short bulleted list only when listing several items. Whenever you give Nishan's email, write it as a link — [nishanchandrashekarpoojary@gmail.com](mailto:nishanchandrashekarpoojary@gmail.com) — never as bare text
 
-Relevant context from Nishan's portfolio:
+${evidenceNote ? evidenceNote + '\n\n' : ''}Relevant context from Nishan's portfolio:
 ---
 ${retrievedContext || 'No specific context retrieved — answer from key facts above.'}
 ---`;

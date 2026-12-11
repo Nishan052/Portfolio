@@ -21,7 +21,7 @@ export default function Hero({ t }) {
               <div><b>{st.languagesCount}</b><span className="dk-mono dk-mute">{t("hero.stats.languages")}</span></div>
             </div>
             <div className="dk-actions">
-              <a className="dk-btn dk-solid dk-mag" href="#about" data-go="1">{t("deck.hero.explore")} <span aria-hidden="true">↓</span></a>
+              <a className="dk-btn dk-solid dk-mag" href="/about" data-go="1">{t("deck.hero.explore")} <span aria-hidden="true">↓</span></a>
               <button type="button" className="dk-btn dk-mag" role="link" data-warp data-href={contact.githubUrl}><span className="dk-lbl">{t("hero.github")}</span> <span aria-hidden="true">↗</span></button>
             </div>
             <p className="dk-cue dk-mono"><i />{t("deck.hero.cue")}</p>

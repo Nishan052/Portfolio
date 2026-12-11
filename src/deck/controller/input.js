@@ -1,5 +1,5 @@
 /* Wheel, touch, keyboard and hash: everything that moves the deck from one scene to another. */
-import { SCENE, LAST_SCENE, sceneFromHash } from "./constants";
+import { SCENE, LAST_SCENE } from "./constants";
 
 const WHEEL_STEP = 90;       // accumulated wheel delta that commits a scene change
 const WHEEL_QUIET_MS = 180;  // no wheel events for this long = the gesture is over
@@ -94,11 +94,6 @@ export function createInput(ctx, nav, bridge, charge) {
     else if (key === "End") nav.goScene(LAST_SCENE);
     else if (/^[1-6]$/.test(key)) nav.goScene(+key - 1);
     else if (state.cur === SCENE.PROJECTS && (key === "ArrowRight" || key === "ArrowLeft")) host.carStep(key === "ArrowRight" ? 1 : -1);
-  });
-
-  on(window, "hashchange", () => {
-    const i = sceneFromHash(window.location.hash);
-    if (i >= 0 && i !== state.cur) nav.goScene(i, true);
   });
 
   // delegated: [data-go] jumps to a scene, [data-warp] runs the button charge before opening its link

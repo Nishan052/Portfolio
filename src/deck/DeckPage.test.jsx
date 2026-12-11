@@ -71,7 +71,7 @@ describe("DeckPage (plain-content mode)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Projects" }));
     expect(container.querySelector("#projects")).toHaveClass("dk-on");
     expect(screen.getByRole("button", { name: "Projects" })).toHaveAttribute("aria-current", "true");
-    expect(window.location.hash).toBe("#projects");
+    expect(window.location.pathname).toBe("/projects");
   });
 
   test("number keys navigate, but not while typing in a field", async () => {

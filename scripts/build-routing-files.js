@@ -34,7 +34,8 @@ const BASE_URL = fs.readFileSync(path.join(ROOT, 'src', 'config', 'site.js'), 'u
 
 // The routes App.js declares, other than the blog posts. /deck redirects to / and
 // /classic is the older home page, so neither belongs in the sitemap.
-const APP_ROUTES = ['/deck', '/classic', '/blogs'];
+const SCENES = ['hero', 'about', 'experience', 'projects', 'toolkit', 'contact'];  // keep in step with SCENE_IDS in src/deck/controller/constants.js
+const APP_ROUTES = ['/deck', '/classic', '/blogs', ...SCENES.map(id => `/${id}`)];
 
 const posts = listBlogs();
 

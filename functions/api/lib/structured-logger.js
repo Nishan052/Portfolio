@@ -182,6 +182,8 @@ export class RequestLogger {
         chunks_retrieved: this.retrieval.chunksRetrieved,
         precision: this.retrieval.retrievalPrecision,
         latency_ms: this.retrieval.vectorSearchDurationMs,
+        evidence_zone: this.retrieval.evidenceZone ?? null,
+        top_score: this.retrieval.topScore ?? null,
       },
 
       // Generation & Cost

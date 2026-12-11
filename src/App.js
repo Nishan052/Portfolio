@@ -38,6 +38,7 @@ import NotFound  from "./pages/NotFound/NotFound";
 
 // ── Home deck (particle scene deck) ─────────────────────────────────────────────
 import DeckPage from "./deck/DeckPage";
+import { SCENE_IDS } from "./deck/controller/constants";
 
 // ── Global styles ──────────────────────────────────────────────────────────────
 import "./styles/tokens.css";
@@ -95,7 +96,7 @@ function ClassicChrome({ isDark, toggleTheme }) {
   return (
     <>
       {/* Skip to main content link (WCAG 2.4.1) */}
-      <a href="#main-content" className="skip-link">
+      <a href="/classic" className="skip-link" onClick={(e) => { e.preventDefault(); const m = document.getElementById("main-content"); if (m) { m.setAttribute("tabindex", "-1"); m.focus(); } }}>
         {t("a11y.skipToMain")}
       </a>
 
@@ -134,9 +135,14 @@ function BlogChrome({ isDark, toggleTheme }) {
  */
 function RouteChrome(props) {
   const { pathname } = useLocation();
-  if (pathname === "/") return null;
+  if (pathname === "/" || SCENE_IDS.includes(pathname.replace(/^\/|\/$/g, ""))) return null;
   if (pathname.startsWith("/blogs")) return <BlogChrome {...props} />;
   return <ClassicChrome {...props} />;
+}
+
+/** "/" is not a page of its own: it goes to /hero. */
+function HomeRedirect() {
+  return <Navigate to="/hero" replace />;
 }
 
 function AppShell({ isDark, toggleTheme }) {
@@ -146,7 +152,8 @@ function AppShell({ isDark, toggleTheme }) {
 
       <Routes>
         {/* ── Home: the particle scene deck ─────────────────────────── */}
-        <Route path="/" element={<DeckPage toggleTheme={toggleTheme} />} />
+        <Route path="/" element={<HomeRedirect />} />
+        {SCENE_IDS.map((id) => <Route key={id} path={`/${id}`} element={<DeckPage toggleTheme={toggleTheme} />} />)}
         <Route path="/deck" element={<Navigate to="/" replace />} />
 
         {/* ── Previous single-page home, kept until it is retired ───── */}

@@ -11,7 +11,7 @@ export function createNavigation(ctx, bridge) {
 
   function publish() {
     host.onScene(state.cur);
-    try { window.history.replaceState(window.history.state, "", "#" + SCENE_IDS[state.cur]); } catch (e) { /* ignore */ }
+    try { window.history.replaceState(window.history.state, "", "/" + SCENE_IDS[state.cur]); } catch (e) { /* ignore */ }
   }
 
   /** letters and blocks of the scene that just arrived stagger in */

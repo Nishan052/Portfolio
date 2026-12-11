@@ -22,7 +22,7 @@ describe("SiteBar", () => {
   });
 
   test("accepts a plain anchor with extra attributes (the deck uses data-go)", () => {
-    renderBar({ brand: { href: "#hero", "data-go": 0 } });
+    renderBar({ brand: { href: "/hero", "data-go": 0 } });
     expect(screen.getByRole("link", { name: /first scene/i })).toHaveAttribute("data-go", "0");
   });
 
